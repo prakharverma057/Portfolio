@@ -1,7 +1,14 @@
 {
   "items": [
     {
-      "slug": "solytics-foundation",
+      "title": "Business Research Partner",
+      "company": "Universal TV Media",
+      "period": "2026",
+      "description": "Outreached and partnered with brands to advertise their products on National TV",
+      "summary": "A role that helped me understand the international market and demographics",
+      "slug": "Univeral-TV"
+    },
+    {
       "title": "FrontEnd Intern",
       "company": "Solytics Foundation",
       "period": "2025",
@@ -23,10 +30,10 @@
           "title": "What I got better at",
           "body": "The role sharpened my ability to work in a structured environment, resolve issues quickly, and deliver with a team that operated remotely."
         }
-      ]
+      ],
+      "slug": "solytics-foundation"
     },
     {
-      "slug": "careercrushlabs",
       "title": "React Developer & Product Management Intern",
       "company": "CareerCrushLabs",
       "period": "2025",
@@ -48,10 +55,10 @@
           "title": "What I contributed",
           "body": "I worked across product and development, which meant translating research and priorities into a usable interface and helping the team stay aligned."
         }
-      ]
+      ],
+      "slug": "careercrushlabs"
     },
     {
-      "slug": "the-hoomies",
       "title": "Founding Operations Member",
       "company": "The Hoomies",
       "period": "2023",
@@ -73,10 +80,10 @@
           "title": "What the job required",
           "body": "I had to stay close to multiple departments while keeping the moving parts aligned. That meant balancing communication, trust, and practical execution."
         }
-      ]
+      ],
+      "slug": "the-hoomies"
     },
     {
-      "slug": "tba-the-badnaam-adda",
       "title": "Executive Marketing Lead",
       "company": "TBA- The Badnaam Adda",
       "period": "2023",
@@ -98,10 +105,10 @@
           "title": "What I was responsible for",
           "body": "The work involved identifying opportunities, developing leads, and keeping the relationship motion steady so campaigns could actually convert into results."
         }
-      ]
+      ],
+      "slug": "tba-the-badnaam-adda"
     },
     {
-      "slug": "amulya-institute",
       "title": "Physics Tutor",
       "company": "Amulya Institute",
       "period": "2022",
@@ -123,10 +130,10 @@
           "title": "What I practiced",
           "body": "I worked on designing a progression that made the subject feel approachable. The task was not only to teach content, but to build curiosity and momentum."
         }
-      ]
+      ],
+      "slug": "amulya-institute"
     },
     {
-      "slug": "jee-academy",
       "title": "Physics Teacher",
       "company": "JEE Academy.",
       "period": "2022",
@@ -148,7 +155,8 @@
           "title": "What I learned",
           "body": "Teaching forced me to explain concepts in a way that is structured, practical, and easy to follow. That habit has carried into how I present product and technical ideas."
         }
-      ]
+      ],
+      "slug": "jee-academy"
     }
   ]
 }
