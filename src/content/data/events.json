@@ -1,0 +1,156 @@
+{
+  "items": [
+    {
+      "slug": "zealicon",
+      "title": "Zealicon - Fest Management",
+      "description": "Led, managed and organised JSSATE's annual fest with a footfall of 15,000+ students for continuously 4 years.",
+      "image": "/zealicon.png",
+      "tech": [
+        "Operations",
+        "Outreach",
+        "Brand management",
+        "Conflict resolve",
+        "Leadership",
+        "Sponsorships"
+      ],
+      "summary": "A recurring event operations story that blends leadership, sponsorships, and live coordination into one system.",
+      "metrics": [
+        {
+          "label": "Footfall",
+          "value": "15,000+"
+        },
+        {
+          "label": "Run",
+          "value": "4 years"
+        },
+        {
+          "label": "Scope",
+          "value": "End-to-end"
+        }
+      ],
+      "detailSections": [
+        {
+          "eyebrow": "Context",
+          "title": "Why continuity mattered",
+          "body": "Unlike one-off work, this required building trust and process that could survive year over year. The goal was not just to run the event once, but to make each edition stronger."
+        },
+        {
+          "eyebrow": "Approach",
+          "title": "How the system was run",
+          "body": "I helped coordinate sponsors, operations, and on-ground teams so decisions stayed aligned. The structure needed to stay flexible enough to handle live event surprises without breaking the experience.",
+          "bullets": [
+            "Sponsor and partner coordination",
+            "Operations planning and live issue handling",
+            "Cross-team communication during the event"
+          ]
+        },
+        {
+          "eyebrow": "Outcome",
+          "title": "What it shows",
+          "body": "Zealicon is evidence that my work is not limited to screens. I can operate in environments where coordination, timing, and leadership all matter at once."
+        }
+      ],
+      "links": [
+        {
+          "label": "Event archive",
+          "href": "https://zealicon23.vercel.app/"
+        }
+      ]
+    },
+    {
+      "slug": "future-tech-summit",
+      "title": "Future Tech Summit",
+      "description": "Managed JSS Step's summit with a crowd of notable VCs, HNIs and investors. Led a team of 30+ members to manage the professional event end-to-end.",
+      "image": "/techsummit.jpg",
+      "tech": [
+        "Public Speaking",
+        "Volunteering",
+        "Security",
+        "Leadership"
+      ],
+      "summary": "A professional event operations project focused on stakeholder coordination, calm leadership, and team alignment.",
+      "metrics": [
+        {
+          "label": "Team",
+          "value": "30+"
+        },
+        {
+          "label": "Audience",
+          "value": "VCs + HNIs"
+        },
+        {
+          "label": "Scope",
+          "value": "End-to-end"
+        }
+      ],
+      "detailSections": [
+        {
+          "eyebrow": "Scope",
+          "title": "What had to be managed",
+          "body": "The summit needed polished execution for a professional audience, which meant making operations feel invisible while keeping the event experience reliable."
+        },
+        {
+          "eyebrow": "Outcome",
+          "title": "What this work shows",
+          "body": "It demonstrates that I can coordinate people, timing, and expectations in a setting where professionalism and precision matter."
+        }
+      ]
+    },
+    {
+      "slug": "motogp-bharat",
+      "title": "MotoGP Bharat",
+      "description": "Managed India's first ever MotoGP event with a premium crowd of 120,000+.",
+      "image": "/motogp.jpg",
+      "tech": [
+        "Public Speaking",
+        "Quick thinking",
+        "Security",
+        "Conflict resolve",
+        "Leadership"
+      ],
+      "summary": "A high-stakes operations story centered on live coordination, security awareness, and calm execution at scale.",
+      "metrics": [
+        {
+          "label": "Audience",
+          "value": "120,000+"
+        },
+        {
+          "label": "Event type",
+          "value": "Motorsport"
+        },
+        {
+          "label": "Result",
+          "value": "Zero incidents"
+        }
+      ],
+      "detailSections": [
+        {
+          "eyebrow": "Context",
+          "title": "What made it difficult",
+          "body": "The event sat at the intersection of scale, public safety, and operational precision. Every decision had to work in real time with very little room for error."
+        },
+        {
+          "eyebrow": "Approach",
+          "title": "How I contributed",
+          "body": "I focused on staying composed, communicating clearly, and adapting fast when conditions shifted. The work was less about one big moment and more about consistent judgment across the day.",
+          "bullets": [
+            "Live coordination with multiple stakeholders",
+            "Security awareness and crowd flow support",
+            "Rapid issue resolution under pressure"
+          ]
+        },
+        {
+          "eyebrow": "Outcome",
+          "title": "What it reinforced",
+          "body": "The experience sharpened my ability to operate in high-pressure environments where execution quality matters more than flash."
+        }
+      ],
+      "links": [
+        {
+          "label": "Event reference",
+          "href": "https://www.indiamotogp.com/"
+        }
+      ]
+    }
+  ]
+}

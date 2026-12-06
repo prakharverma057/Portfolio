@@ -1,0 +1,154 @@
+{
+  "items": [
+    {
+      "slug": "solytics-foundation",
+      "title": "FrontEnd Intern",
+      "company": "Solytics Foundation",
+      "period": "2025",
+      "description": "Learned the working ways of MNC and worked on leading class software; NIMBUS UNO. Expertised in APIs, bug fixing and remote teamwork.",
+      "summary": "A frontend internship that strengthened my debugging, API integration, and remote collaboration skills.",
+      "metrics": [
+        {
+          "label": "Type",
+          "value": "Internship"
+        },
+        {
+          "label": "Focus",
+          "value": "Frontend"
+        }
+      ],
+      "detailSections": [
+        {
+          "eyebrow": "Role",
+          "title": "What I got better at",
+          "body": "The role sharpened my ability to work in a structured environment, resolve issues quickly, and deliver with a team that operated remotely."
+        }
+      ]
+    },
+    {
+      "slug": "careercrushlabs",
+      "title": "React Developer & Product Management Intern",
+      "company": "CareerCrushLabs",
+      "period": "2025",
+      "description": "Collaborated with multifunctional teams to build initial web platform and functionalities. Learned and applied Product Management to user/market research and manage the dev team.",
+      "summary": "An internship where I combined frontend execution with product thinking and team coordination.",
+      "metrics": [
+        {
+          "label": "Type",
+          "value": "Internship"
+        },
+        {
+          "label": "Focus",
+          "value": "Product + Frontend"
+        }
+      ],
+      "detailSections": [
+        {
+          "eyebrow": "Role",
+          "title": "What I contributed",
+          "body": "I worked across product and development, which meant translating research and priorities into a usable interface and helping the team stay aligned."
+        }
+      ]
+    },
+    {
+      "slug": "the-hoomies",
+      "title": "Founding Operations Member",
+      "company": "The Hoomies",
+      "period": "2023",
+      "description": "Built connections, overlooked operations and multiple departments and dealt with public interactions",
+      "summary": "An early operations role that strengthened my ability to coordinate across departments and handle public-facing work.",
+      "metrics": [
+        {
+          "label": "Type",
+          "value": "Operations"
+        },
+        {
+          "label": "Focus",
+          "value": "Coordination"
+        }
+      ],
+      "detailSections": [
+        {
+          "eyebrow": "Role",
+          "title": "What the job required",
+          "body": "I had to stay close to multiple departments while keeping the moving parts aligned. That meant balancing communication, trust, and practical execution."
+        }
+      ]
+    },
+    {
+      "slug": "tba-the-badnaam-adda",
+      "title": "Executive Marketing Lead",
+      "company": "TBA- The Badnaam Adda",
+      "period": "2023",
+      "description": "HoReCa | Developed marketing leads and promotional relationship with different companies and colleges.",
+      "summary": "A marketing role centered on outreach, relationship building, and collaboration across institutions.",
+      "metrics": [
+        {
+          "label": "Type",
+          "value": "Marketing"
+        },
+        {
+          "label": "Focus",
+          "value": "Outreach"
+        }
+      ],
+      "detailSections": [
+        {
+          "eyebrow": "Role",
+          "title": "What I was responsible for",
+          "body": "The work involved identifying opportunities, developing leads, and keeping the relationship motion steady so campaigns could actually convert into results."
+        }
+      ]
+    },
+    {
+      "slug": "amulya-institute",
+      "title": "Physics Tutor",
+      "company": "Amulya Institute",
+      "period": "2022",
+      "description": "Built curriculum to gather interest of highschool students in physics and turn them passionate for learning.",
+      "summary": "A curriculum-building role where I learned how structure and motivation change how people engage with a subject.",
+      "metrics": [
+        {
+          "label": "Type",
+          "value": "Tutoring"
+        },
+        {
+          "label": "Focus",
+          "value": "Curriculum"
+        }
+      ],
+      "detailSections": [
+        {
+          "eyebrow": "Role",
+          "title": "What I practiced",
+          "body": "I worked on designing a progression that made the subject feel approachable. The task was not only to teach content, but to build curiosity and momentum."
+        }
+      ]
+    },
+    {
+      "slug": "jee-academy",
+      "title": "Physics Teacher",
+      "company": "JEE Academy.",
+      "period": "2022",
+      "description": "Taught Physics concepts for kids of intermediate school to prepare them for JEE",
+      "summary": "An early teaching role that built my communication discipline and ability to simplify technical concepts.",
+      "metrics": [
+        {
+          "label": "Type",
+          "value": "Teaching"
+        },
+        {
+          "label": "Focus",
+          "value": "Clarity"
+        }
+      ],
+      "detailSections": [
+        {
+          "eyebrow": "Role",
+          "title": "What I learned",
+          "body": "Teaching forced me to explain concepts in a way that is structured, practical, and easy to follow. That habit has carried into how I present product and technical ideas."
+        }
+      ]
+    }
+  ]
+}

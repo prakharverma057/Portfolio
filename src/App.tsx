@@ -4,6 +4,7 @@ import SkillsSection from "./components/sections/SkillsSection";
 import EventsSection from "./components/sections/EventsSection";
 import ProjectsSection from "./components/sections/ProjectsSection";
 import ExperienceSection from "./components/sections/ExperienceSection";
+import CertificatesSection from "./components/sections/CertificatesSection";
 import ContactSection from "./components/sections/ContactSection";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
@@ -27,6 +28,7 @@ const App = () => {
           <HeroSection />
           <SkillsSection />
           <ExperienceSection />
+          <CertificatesSection />
           <EventsSection />
           <ProjectsSection />
           <ContactSection />

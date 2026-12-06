@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { FiGithub, FiArrowUpRight } from "react-icons/fi";
 import { projects } from "../../const/projects";
+import { profile, sectionNo } from "../../content/portfolio";
 import SectionHeader from "../ui/SectionHeader";
 import PortfolioDetailModal, {
   type PortfolioDetailItem,
@@ -18,19 +19,21 @@ const ProjectsSection = () => {
     <section id="projects" className="section-y">
       <div className="page-container">
         <SectionHeader
-          index="04"
+          index={sectionNo(4)}
           eyebrow="Prototypes"
           title="Side projects,"
           accent="where I test ideas hands-on."
           action={
+            profile.github && (
             <a
-              href="https://github.com/prakharverma057"
+              href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
               className={linkBtn}
             >
               <FiGithub /> All on GitHub
             </a>
+            )
           }
         />
 

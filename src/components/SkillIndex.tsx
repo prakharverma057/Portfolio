@@ -30,7 +30,7 @@ const SKILLS = [...technologies].sort(
  */
 const SkillIndex = () => {
   const [filter, setFilter] = useState<Filter>("All");
-  const [focused, setFocused] = useState<string>(SKILLS[0].name);
+  const [focused, setFocused] = useState<string>(SKILLS[0]?.name ?? "");
 
   const inScope = (category: string) => filter === "All" || filter === category;
 
@@ -40,6 +40,7 @@ const SkillIndex = () => {
     if (first) setFocused(first.name);
   };
 
+  if (SKILLS.length === 0) return null;
   const current = SKILLS.find((t) => t.name === focused) ?? SKILLS[0];
   const currentGroup = groupOf(current.category);
   const currentIndex = SKILLS.indexOf(current);

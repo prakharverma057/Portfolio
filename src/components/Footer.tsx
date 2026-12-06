@@ -3,6 +3,7 @@ import { useEffect, useRef, useCallback } from "react";
 import { motion } from "framer-motion";
 import { FaGithub as Github, FaLinkedin as Linkedin } from "react-icons/fa";
 import { MdMail as Mail } from "react-icons/md";
+import { profile } from "../content/portfolio";
 
 interface Footer {
   backgroundColor?: string;
@@ -291,10 +292,10 @@ const Footer = ({
 
   const year = new Date().getFullYear();
   const socials = [
-    { label: "GitHub", href: "https://github.com/prakharverma057", Icon: Github, external: true },
-    { label: "LinkedIn", href: "https://linkedin.com/in/prakharverma057", Icon: Linkedin, external: true },
-    { label: "Email", href: "mailto:prakharverma.work@gmail.com", Icon: Mail, external: false },
-  ];
+    { label: "GitHub", href: profile.github, Icon: Github, external: true },
+    { label: "LinkedIn", href: profile.linkedin, Icon: Linkedin, external: true },
+    { label: "Email", href: `mailto:${profile.email}`, Icon: Mail, external: false },
+  ].filter((s) => !!s.href);
 
   return (
     <footer className="relative w-full border-t border-line">
@@ -303,7 +304,7 @@ const Footer = ({
         {/* fade the dot field into the page at the edges */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_50%_50%,transparent,var(--bg))]" />
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
-          <p className="text-[13px] font-medium text-subtle">Prakhar Verma</p>
+          <p className="text-[13px] font-medium text-subtle">{profile.name}</p>
           <h2 className="font-Technical text-4xl font-semibold tracking-[-0.04em] text-fg md:text-6xl lg:text-7xl">
             Aspire. Explore. Build.
           </h2>
@@ -313,7 +314,7 @@ const Footer = ({
       <div className="border-t border-line">
         <div className="page-container flex flex-col items-center justify-between gap-4 py-6 md:flex-row">
           <p className="text-center text-[13px] text-subtle md:text-left">
-            © {year} Prakhar Verma · Great things emerge from great
+            © {year} {profile.name} · Great things emerge from great
             observations made within self.
           </p>
           <div className="flex items-center gap-1">

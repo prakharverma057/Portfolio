@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Mail, Linkedin, GitHub, ArrowUpRight, Send } from "react-feather";
 import emailjs from "@emailjs/browser";
 import SectionHeader from "../ui/SectionHeader";
+import { profile, sectionNo } from "../../content/portfolio";
 
 interface FormData {
   name: string;
@@ -17,29 +18,32 @@ interface SubmissionState {
   error: string | null;
 }
 
+const handle = (url?: string) =>
+  (url ?? "").replace(/^https?:\/\/(www\.)?[^/]+\//, "").replace(/\/$/, "");
+
 const channels = [
   {
     label: "Email",
-    value: "prakharverma.work@gmail.com",
-    href: "mailto:prakharverma.work@gmail.com",
+    value: profile.email,
+    href: `mailto:${profile.email}`,
     icon: Mail,
     external: false,
   },
   {
     label: "LinkedIn",
-    value: "in/prakharverma057",
-    href: "https://linkedin.com/in/prakharverma057",
+    value: handle(profile.linkedin),
+    href: profile.linkedin,
     icon: Linkedin,
     external: true,
   },
   {
     label: "GitHub",
-    value: "prakharverma057",
-    href: "https://github.com/prakharverma057",
+    value: handle(profile.github),
+    href: profile.github,
     icon: GitHub,
     external: true,
   },
-];
+].filter((c) => !!c.href);
 
 const inputClass =
   "w-full rounded-xl border border-line bg-surface-2/60 px-4 py-3 text-[15px] text-fg placeholder:text-subtle transition-colors focus:border-accent focus:bg-surface focus:outline-none focus:ring-4 focus:ring-accent-soft disabled:opacity-60";
@@ -115,7 +119,7 @@ const ContactSection = () => {
     <section id="contact" className="section-y">
       <div className="page-container">
         <SectionHeader
-          index="05"
+          index={sectionNo(5)}
           eyebrow="Contact"
           title="Let's build something"
           accent="bigger, together."

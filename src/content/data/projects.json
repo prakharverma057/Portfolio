@@ -1,0 +1,169 @@
+{
+  "items": [
+    {
+      "slug": "rezbuddy",
+      "title": "RezBuddy - Resume Analyzer",
+      "description": "Analyze and optimize your resume for ATS compatibility and job matching. Get AI-powered feedback to improve your CV.",
+      "image": "/rezbuddy.png",
+      "tech": [
+        "React",
+        "TypeScript",
+        "TailwindCSS",
+        "PuterJS",
+        "Zustand"
+      ],
+      "github": "https://github.com/prakharverma057/resume-analyzer",
+      "demo": "https://rezbuddy.vercel.app",
+      "summary": "A focused resume analysis tool that turns a fuzzy job search problem into a clear, guided optimization workflow.",
+      "metrics": [
+        {
+          "label": "ATS lift",
+          "value": "+90%"
+        },
+        {
+          "label": "Core flow",
+          "value": "Resume scan"
+        },
+        {
+          "label": "Stack",
+          "value": "React / TS"
+        }
+      ],
+      "detailSections": [
+        {
+          "eyebrow": "Context",
+          "title": "Why this existed",
+          "body": "The resume problem is usually invisible: users only know they are not getting callbacks. RezBuddy was built to surface the missing signals, explain them in plain language, and reduce the uncertainty around ATS screening."
+        },
+        {
+          "eyebrow": "Approach",
+          "title": "How the experience works",
+          "body": "I shaped the product around a single loop: upload, analyze, compare, and improve. The interface keeps the feedback readable, the action steps obvious, and the emotional tone constructive instead of critical.",
+          "bullets": [
+            "Fast resume parsing with clear quality cues",
+            "Actionable feedback tied to job alignment",
+            "Simple optimization loop for repeated iterations"
+          ]
+        },
+        {
+          "eyebrow": "Outcome",
+          "title": "What it demonstrates",
+          "body": "RezBuddy shows how product thinking and implementation can meet in one focused utility: a practical tool that helps users move faster with more confidence."
+        }
+      ],
+      "links": [
+        {
+          "label": "Live project",
+          "href": "https://rezbuddy.vercel.app"
+        },
+        {
+          "label": "Source code",
+          "href": "https://github.com/prakharverma057/resume-analyzer"
+        }
+      ]
+    },
+    {
+      "slug": "zentry",
+      "title": "Zentry - Metagame Marketplace",
+      "description": "A UI clone of Awwwards.com website; zentry.com. Build with Custom media kits.",
+      "image": "/zenclone.png",
+      "tech": [
+        "React",
+        "GSAP",
+        "TailwindCSS",
+        "UI kits"
+      ],
+      "github": "https://github.com/prakharverma057/AwwwardsGame",
+      "demo": "https://zenclone.netlify.app",
+      "summary": "A motion-heavy interface experiment focused on premium pacing, layered UI, and visual rhythm.",
+      "metrics": [
+        {
+          "label": "Stack",
+          "value": "React + GSAP"
+        },
+        {
+          "label": "Focus",
+          "value": "UI motion"
+        },
+        {
+          "label": "Type",
+          "value": "Clone study"
+        }
+      ],
+      "detailSections": [
+        {
+          "eyebrow": "Intent",
+          "title": "What I wanted to practice",
+          "body": "This project was a chance to study how motion, spacing, and visual tempo contribute to a premium feel. The priority was not to ship fast, but to understand the mechanics of polished web motion."
+        },
+        {
+          "eyebrow": "Build",
+          "title": "What the implementation emphasized",
+          "body": "I focused on sequencing, responsive composition, and keeping interactions elegant rather than noisy. The result is a controlled clone that still feels intentional."
+        }
+      ],
+      "links": [
+        {
+          "label": "Live project",
+          "href": "https://zenclone.netlify.app"
+        },
+        {
+          "label": "Source code",
+          "href": "https://github.com/prakharverma057/AwwwardsGame"
+        }
+      ]
+    },
+    {
+      "slug": "rawghub",
+      "title": "RawgHub - Game discovery platform",
+      "description": "Discover over 500.000+ games with sorting/searching/filtering features. made with ReactTS, Chakra UI.",
+      "image": "/rawghub.png",
+      "tech": [
+        "React",
+        "TypeScript",
+        "Chakra UI",
+        "Axios",
+        "Rawg API"
+      ],
+      "github": "https://github.com/prakharverma057/rawghub",
+      "demo": "https://rawghub.netlify.app",
+      "summary": "A discovery platform centered on search, filters, and fast browsing across a large dataset.",
+      "metrics": [
+        {
+          "label": "Games",
+          "value": "500k+"
+        },
+        {
+          "label": "UI",
+          "value": "Chakra UI"
+        },
+        {
+          "label": "Core value",
+          "value": "Discovery"
+        }
+      ],
+      "detailSections": [
+        {
+          "eyebrow": "Problem",
+          "title": "Why this app exists",
+          "body": "When a dataset is huge, browsing quality becomes a product feature. I wanted to make exploration feel quick, structured, and pleasant even with a large volume of content."
+        },
+        {
+          "eyebrow": "Build",
+          "title": "How the experience stays usable",
+          "body": "Search, filter, and sorting controls were designed to reduce friction. The interface keeps the user close to the result rather than pushing them through unnecessary pages."
+        }
+      ],
+      "links": [
+        {
+          "label": "Live project",
+          "href": "https://rawghub.netlify.app"
+        },
+        {
+          "label": "Source code",
+          "href": "https://github.com/prakharverma057/rawghub"
+        }
+      ]
+    }
+  ]
+}

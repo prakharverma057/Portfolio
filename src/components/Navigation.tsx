@@ -2,13 +2,20 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Moon, Sun, ArrowUpRight } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
+import { certificates, profile } from "../content/portfolio";
 
-const RESUME_URL =
-  "https://drive.google.com/file/d/1nKdsidNebbDLB_Zezm6hikzAZlrNLQs0/view?usp=drive_link";
+const RESUME_URL = profile.resumeUrl;
+const initials = profile.name
+  .split(/\s+/)
+  .map((w) => w[0])
+  .join("")
+  .slice(0, 2)
+  .toUpperCase();
 
 const sectionLinks = [
   { name: "Approach", id: "skills" },
   { name: "Experience", id: "experience" },
+  ...(certificates.length ? [{ name: "Certificates", id: "certificates" }] : []),
   { name: "Events", id: "events" },
   { name: "Projects", id: "projects" },
 ];
@@ -70,10 +77,10 @@ const Navigation = () => {
         >
           <a href="#home" aria-label="Back to top" className="flex items-center gap-2.5 rounded-full pr-2">
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-fg font-Technical text-[13px] font-semibold text-bg">
-              PV
+              {initials}
             </span>
             <span className="hidden font-Technical text-[15px] font-semibold tracking-tight text-fg sm:block">
-              Prakhar Verma
+              {profile.name}
             </span>
           </a>
 
@@ -101,6 +108,7 @@ const Navigation = () => {
                 </li>
               );
             })}
+            {RESUME_URL && (
             <li>
               <a
                 href={RESUME_URL}
@@ -111,6 +119,7 @@ const Navigation = () => {
                 Resume <ArrowUpRight size={13} />
               </a>
             </li>
+            )}
           </ul>
 
           <div className="flex items-center gap-1">
@@ -189,7 +198,7 @@ const Navigation = () => {
 
             <div className="mt-auto grid grid-cols-2 gap-3">
               <a
-                href={RESUME_URL}
+                href={RESUME_URL || "#contact"}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex h-12 items-center justify-center gap-1.5 rounded-full border border-line-strong text-sm font-medium text-fg"
@@ -197,7 +206,7 @@ const Navigation = () => {
                 Resume <ArrowUpRight size={15} />
               </a>
               <a
-                href="mailto:prakharverma.work@gmail.com"
+                href={`mailto:${profile.email}`}
                 onClick={() => setIsOpen(false)}
                 className="flex h-12 items-center justify-center rounded-full bg-fg text-sm font-medium text-bg"
               >

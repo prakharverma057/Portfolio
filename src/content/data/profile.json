@@ -1,0 +1,17 @@
+{
+  "name": "Prakhar Verma",
+  "availability": "Hi, I'm Prakhar — open to new opportunities",
+  "headline": "Lead product builder",
+  "headlineConnector": "at",
+  "headlineHighlight": "innovation.",
+  "intro": "I'm driven by work that makes life meaningfully better — solutions that solve real problems and create impact beyond attention or trends. My curiosity spans business, technology, psychology and systems thinking.",
+  "stats": [
+    { "value": "5+", "label": "Years experience" },
+    { "value": "20+", "label": "Products built" },
+    { "value": "3", "label": "Domains, one builder" }
+  ],
+  "resumeUrl": "https://drive.google.com/file/d/1nKdsidNebbDLB_Zezm6hikzAZlrNLQs0/view?usp=drive_link",
+  "email": "prakharverma.work@gmail.com",
+  "linkedin": "https://linkedin.com/in/prakharverma057",
+  "github": "https://github.com/prakharverma057"
+}

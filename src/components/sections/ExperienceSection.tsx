@@ -11,7 +11,7 @@ const ExperienceSection = () => {
   const [selectedExperience, setSelectedExperience] =
     useState<PortfolioDetailItem | null>(null);
 
-  const items = [...experiences].reverse();
+  const items = experiences;
 
   return (
     <section id="experience" className="section-y">
@@ -27,7 +27,7 @@ const ExperienceSection = () => {
         <ol className="border-t border-line">
           {items.map((exp, index) => (
             <motion.li
-              key={exp.id}
+              key={exp.slug}
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}

@@ -1,0 +1,69 @@
+{
+  "items": [
+    {
+      "name": "Strategy & Vision",
+      "category": "Product",
+      "description": "Aligning user needs with business goals"
+    },
+    {
+      "name": "User Research",
+      "category": "Product",
+      "description": "Qualitative and quantitative discovery"
+    },
+    {
+      "name": "Product Scoping",
+      "category": "Product",
+      "description": "Translating concepts into execution plans"
+    },
+    {
+      "name": "Product Thinking",
+      "category": "Product",
+      "description": "Data-driven experimentation and pivots"
+    },
+    {
+      "name": "Business Acumen",
+      "category": "Product",
+      "description": "Data-driven experimentation and pivots"
+    },
+    {
+      "name": "React",
+      "category": "Engineering",
+      "description": "Robust front-end architecture"
+    },
+    {
+      "name": "TypeScript",
+      "category": "Engineering",
+      "description": "Type-safe, scalable codebases"
+    },
+    {
+      "name": "Node.js & APIs",
+      "category": "Engineering",
+      "description": "Performant backend services"
+    },
+    {
+      "name": "AI & LLMs",
+      "category": "Engineering",
+      "description": "Agentic workflows and integrations"
+    },
+    {
+      "name": "Leadership",
+      "category": "Leadership",
+      "description": "Inspiring teams and driving strategic direction"
+    },
+    {
+      "name": "Team Management",
+      "category": "Leadership",
+      "description": "Coaching cross-functional teams for high performance"
+    },
+    {
+      "name": "Stakeholder Communication",
+      "category": "Leadership",
+      "description": "Aligning priorities with clear, persuasive communication"
+    },
+    {
+      "name": "Event Management",
+      "category": "Leadership",
+      "description": "Inspiring teams and driving strategic direction"
+    }
+  ]
+}

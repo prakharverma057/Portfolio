@@ -1,14 +1,11 @@
 import { motion } from "framer-motion";
 import { FiArrowRight } from "react-icons/fi";
 import VennDiagram from "../VennDiagram";
+import { profile } from "../../content/portfolio";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-const stats = [
-  { value: "5+", label: "Years experience" },
-  { value: "20+", label: "Products built" },
-  { value: "3", label: "Domains, one builder" },
-];
+const stats = profile.stats ?? [];
 
 const fadeUp = (delay: number) => ({
   initial: { opacity: 0, y: 20 },
@@ -31,29 +28,32 @@ const HeroSection = () => {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
               </span>
-              Hi, I'm Prakhar — open to new opportunities
+              {profile.availability}
             </motion.div>
 
             <motion.h1
               {...fadeUp(0.06)}
               className="mt-6 font-Technical text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.035em] text-fg sm:text-6xl xl:text-[4.25rem]"
             >
-              Lead product builder
-              <br />
-              <span className="text-subtle">at </span>
-              <span className="bg-gradient-to-r from-indigo-500 via-teal-500 to-amber-500 bg-clip-text text-transparent">
-                innovation.
-              </span>
+              {profile.headline}
+              {profile.headlineHighlight && (
+                <>
+                  <br />
+                  {profile.headlineConnector && (
+                    <span className="text-subtle">{profile.headlineConnector} </span>
+                  )}
+                  <span className="bg-gradient-to-r from-indigo-500 via-teal-500 to-amber-500 bg-clip-text text-transparent">
+                    {profile.headlineHighlight}
+                  </span>
+                </>
+              )}
             </motion.h1>
 
             <motion.p
               {...fadeUp(0.12)}
               className="mt-6 text-lg leading-relaxed text-muted"
             >
-              I'm driven by work that makes life meaningfully better —
-              solutions that solve real problems and create impact beyond
-              attention or trends. My curiosity spans business, technology,
-              psychology and systems thinking.
+              {profile.intro}
             </motion.p>
 
             <motion.div {...fadeUp(0.18)} className="mt-8 flex flex-wrap items-center gap-3">

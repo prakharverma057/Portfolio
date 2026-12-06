@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
-import { events } from "../../content/portfolio";
+import { events, sectionNo } from "../../content/portfolio";
 import SectionHeader from "../ui/SectionHeader";
 import PortfolioDetailModal, {
   type PortfolioDetailItem,
@@ -15,7 +15,7 @@ const EventsSection = () => {
     <section id="events" className="section-y">
       <div className="page-container">
         <SectionHeader
-          index="03"
+          index={sectionNo(3)}
           eyebrow="Events & operations"
           title="The rooms I helped shape,"
           accent="where coordination became the work."
