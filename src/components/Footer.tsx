@@ -1,4 +1,3 @@
-("use client");
 
 import { useEffect, useRef, useCallback } from "react";
 import { motion } from "framer-motion";
@@ -14,9 +13,8 @@ interface Footer {
 }
 
 const Footer = ({
-  backgroundColor = "#101828",
-  dotColor = "#666666",
-  gridSpacing = 30,
+  dotColor = "#D1D5DB", // Will be modified slightly in script
+  gridSpacing = 28,
   animationSpeed = 0.005,
   removeWaveLine = true,
 }: Footer) => {
@@ -49,7 +47,7 @@ const Footer = ({
   const getRippleInfluence = (
     x: number,
     y: number,
-    currentTime: number
+    currentTime: number,
   ): number => {
     let totalInfluence = 0;
     ripples.current.forEach((ripple) => {
@@ -158,7 +156,7 @@ const Footer = ({
 
     const now = Date.now();
     ripples.current = ripples.current.filter(
-      (ripple) => now - ripple.time < 3000
+      (ripple) => now - ripple.time < 3000,
     );
   }, []);
 
@@ -180,9 +178,12 @@ const Footer = ({
     const canvasWidth = canvas.clientWidth;
     const canvasHeight = canvas.clientHeight;
 
+    // Detect theme by checking the document or parent element classes (a very basic check)
+    // If not feasible, we'll use a neutral grey that composites well
+    const isDark = document.documentElement.classList.contains("dark");
+
     // Clear canvas
-    ctx.fillStyle = backgroundColor;
-    ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+    ctx.clearRect(0, 0, canvasWidth, canvasHeight);
 
     // Update and draw dots
     dotsRef.current.forEach((dot) => {
@@ -190,7 +191,7 @@ const Footer = ({
       const rippleInfluence = getRippleInfluence(
         dot.originalX,
         dot.originalY,
-        currentTime
+        currentTime,
       );
       const totalInfluence = mouseInfluence + rippleInfluence;
 
@@ -199,16 +200,16 @@ const Footer = ({
       dot.y = dot.originalY;
 
       // Calculate dot properties based on influences - only scaling
-      const baseDotSize = 2;
+      const baseDotSize = 1.1;
       const dotSize =
         baseDotSize +
-        totalInfluence * 6 +
-        Math.sin(timeRef.current + dot.phase) * 0.5;
+        totalInfluence * 3.5 +
+        Math.sin(timeRef.current + dot.phase) * 0.25;
       const opacity = Math.max(
         0.3,
         0.6 +
           totalInfluence * 0.4 +
-          Math.abs(Math.sin(timeRef.current * 0.5 + dot.phase)) * 0.1
+          Math.abs(Math.sin(timeRef.current * 0.5 + dot.phase)) * 0.1,
       );
 
       // Draw dot
@@ -216,10 +217,12 @@ const Footer = ({
       ctx.arc(dot.x, dot.y, dotSize, 0, Math.PI * 2);
 
       // Color with opacity
-      const red = Number.parseInt(dotColor.slice(1, 3), 16);
-      const green = Number.parseInt(dotColor.slice(3, 5), 16);
-      const blue = Number.parseInt(dotColor.slice(5, 7), 16);
-      ctx.fillStyle = `rgba(${red}, ${green}, ${blue}, ${opacity})`;
+      // Adjust dot color based on theme (white in dark mode, black in light mode pseudo-effect)
+      const r = isDark ? 255 : 50;
+      const g = isDark ? 255 : 50;
+      const b = isDark ? 255 : 80;
+
+      ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${opacity * (isDark ? 0.35 : 0.45)})`;
       ctx.fill();
     });
 
@@ -253,7 +256,7 @@ const Footer = ({
     }
 
     animationFrameId.current = requestAnimationFrame(animate);
-  }, [backgroundColor, dotColor, removeWaveLine, animationSpeed]);
+  }, [removeWaveLine, animationSpeed]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -286,55 +289,51 @@ const Footer = ({
     };
   }, [animate, resizeCanvas, handleMouseMove, handleMouseDown, handleMouseUp]);
 
+  const year = new Date().getFullYear();
+  const socials = [
+    { label: "GitHub", href: "https://github.com/prakharverma057", Icon: Github, external: true },
+    { label: "LinkedIn", href: "https://linkedin.com/in/prakharverma057", Icon: Linkedin, external: true },
+    { label: "Email", href: "mailto:prakharverma.work@gmail.com", Icon: Mail, external: false },
+  ];
+
   return (
-    <section className="w-full h-full relative ">
-      <div
-        className=" -z-1 inset-0 w-full h-96 overflow-hidden"
-        style={{ backgroundColor }}
-      >
-        <canvas ref={canvasRef} className="block w-full h-full" />
-      </div>
-
-      <div className=" pointer-events-none absolute w-xl h-32  top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-        <div className="relative">
-          <p className=" absolute text-nowrap tracking-widest text-gray-400 font-bold text-3xl top-1/2 left-1/2 transform -translate-x-1/2 translate-y-12">
+    <footer className="relative w-full border-t border-line">
+      <div className="relative h-[300px] w-full overflow-hidden md:h-[360px]">
+        <canvas ref={canvasRef} aria-hidden className="block h-full w-full" />
+        {/* fade the dot field into the page at the edges */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_50%_50%,transparent,var(--bg))]" />
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
+          <p className="text-[13px] font-medium text-subtle">Prakhar Verma</p>
+          <h2 className="font-Technical text-4xl font-semibold tracking-[-0.04em] text-fg md:text-6xl lg:text-7xl">
             Aspire. Explore. Build.
-          </p>
+          </h2>
         </div>
       </div>
 
-      <div className="border-t p-5 bg-gray-900 border-gray-800  text-center flex flex-row justify-between align-middle">
-        <p className="text-gray-400">
-          Great things emerge from great observations made within self.
-        </p>
-        <div className="flex space-x-4 right-0">
-          <motion.a
-            whileHover={{ scale: 1.1, color: "#3B82F6" }}
-            href="https://github.com/prakharverma057"
-            target="_blank"
-            className="text-gray-400 hover:text-blue-400 transition-colors"
-          >
-            <Github size={24} />
-          </motion.a>
-          <motion.a
-            whileHover={{ scale: 1.1, color: "#3B82F6" }}
-            href="https://linkedin.com/in/prakharverma057"
-            target="_blank"
-            className="text-gray-400 hover:text-blue-400 transition-colors"
-          >
-            <Linkedin size={24} />
-          </motion.a>
-          <motion.a
-            whileHover={{ scale: 1.1, color: "#3B82F6" }}
-            href="mailto:prakharverma.work@gmail.com"
-            target="_blank"
-            className="text-gray-400 hover:text-blue-400 transition-colors"
-          >
-            <Mail size={24} />
-          </motion.a>
+      <div className="border-t border-line">
+        <div className="page-container flex flex-col items-center justify-between gap-4 py-6 md:flex-row">
+          <p className="text-center text-[13px] text-subtle md:text-left">
+            © {year} Prakhar Verma · Great things emerge from great
+            observations made within self.
+          </p>
+          <div className="flex items-center gap-1">
+            {socials.map(({ label, href, Icon, external }) => (
+              <motion.a
+                key={label}
+                whileHover={{ y: -2 }}
+                href={href}
+                aria-label={label}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener noreferrer" : undefined}
+                className="flex h-9 w-9 items-center justify-center rounded-full text-subtle transition-colors hover:bg-surface-2 hover:text-fg"
+              >
+                <Icon size={17} />
+              </motion.a>
+            ))}
+          </div>
         </div>
       </div>
-    </section>
+    </footer>
   );
 };
 

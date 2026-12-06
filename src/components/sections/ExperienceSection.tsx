@@ -1,134 +1,78 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
+import { useState } from "react";
+import { FiArrowUpRight } from "react-icons/fi";
 import { experiences } from "../../const/experiences";
+import SectionHeader from "../ui/SectionHeader";
+import PortfolioDetailModal, {
+  type PortfolioDetailItem,
+} from "../portfolio/PortfolioDetailModal";
 
 const ExperienceSection = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: false });
+  const [selectedExperience, setSelectedExperience] =
+    useState<PortfolioDetailItem | null>(null);
+
+  const items = [...experiences].reverse();
 
   return (
-    <section
-      id="experience"
-      ref={ref}
-      className="py-20 bg-gray-50 dark:bg-gray-900"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          viewport={{ once: false, amount: 0.3 }}
-          transition={{ duration: 1 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-800 dark:text-white mb-4">
-            Experience
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto"></div>
-        </motion.div>
+    <section id="experience" className="section-y">
+      <div className="page-container">
+        <SectionHeader
+          index="02"
+          eyebrow="Experience"
+          title="A track record of"
+          accent="momentum and impact."
+        />
 
-        {/* Desktop Timeline Layout */}
-        <div className="hidden lg:block max-w-4xl mx-auto relative">
-          {/* Main Timeline Line */}
-          <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-600 via-purple-600 to-blue-600 transform -translate-x-1/2 rounded-full shadow-lg"></div>
-          
-          {experiences.slice().reverse().map((exp, index) => (
-            <motion.div
+        {/* A clean ledger: period | role & company | arrow */}
+        <ol className="border-t border-line">
+          {items.map((exp, index) => (
+            <motion.li
               key={exp.id}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 1, delay: 0.2 + index * 0.1 }}
-              className={`relative flex items-center mb-16 last:mb-0 ${
-                index % 2 === 0 ? "" : "flex-row-reverse"
-              }`}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.5, delay: index * 0.04 }}
+              className="border-b border-line"
             >
-              {/* Experience Card */}
-              <div className="flex-1">
-                <div
-                  className={`bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-105 w-full ${
-                    index % 2 === 0 ? "mr-8" : "ml-8"
-                  } border-l-4 ${index % 2 === 0 ? 'border-blue-600' : 'border-purple-600'}`}
-                >
-                  <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-1">
-                    {exp.title}
-                  </h3>
-                  <p className="text-blue-600 dark:text-blue-400 font-medium mb-2">
-                    {exp.company}
-                  </p>
-                  <p className="text-gray-500 dark:text-gray-400 text-sm mb-3">
-                    {exp.period}
-                  </p>
-                  <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-                    {exp.description}
-                  </p>
-                </div>
-              </div>
-
-              {/* Enhanced Timeline Circle with pulse effect */}
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={isInView ? { scale: 1 } : {}}
-                transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
-                className="relative z-10"
+              <button
+                type="button"
+                onClick={() =>
+                  setSelectedExperience({ ...exp, eyebrow: "Experience" })
+                }
+                className="group grid w-full grid-cols-[1fr_auto] gap-x-6 gap-y-2 py-7 text-left md:grid-cols-[8rem_1fr_auto] md:gap-x-10 md:py-8"
               >
-                <div className="w-6 h-6 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full border-4 border-white dark:border-gray-900 shadow-lg relative">
-                  {/* Pulse rings */}
-                  <div className="absolute -inset-2 bg-blue-600/20 rounded-full animate-ping"></div>
-                  <div className="absolute -inset-1 bg-purple-600/30 rounded-full animate-pulse"></div>
-                </div>
-              </motion.div>
+                <span className="col-span-2 flex items-center gap-2 self-start font-Technical text-[13px] leading-7 tabular-nums text-subtle md:col-span-1">
+                  {index === 0 && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
+                  )}
+                  {exp.period}
+                </span>
 
-              {/* Empty space for alternating layout */}
-              <div className="flex-1"></div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Mobile/Tablet Layout */}
-        <div className="lg:hidden max-w-md mx-auto relative">
-          {/* Mobile Timeline Line */}
-          <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-600 via-purple-600 to-blue-600 rounded-full"></div>
-          
-          {experiences.slice().reverse().map((exp, index) => (
-            <motion.div
-              key={exp.id}
-              initial={{ opacity: 0, x: 20 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.2 + index * 0.1 }}
-              className="relative flex items-start mb-12 last:mb-0"
-            >
-              {/* Mobile Timeline Circle */}
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={isInView ? { scale: 1 } : {}}
-                transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
-                className="relative z-10 mt-2"
-              >
-                <div className="w-5 h-5 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full border-3 border-white dark:border-gray-900 shadow-md">
-                  <div className="absolute -inset-1 bg-blue-600/20 rounded-full animate-pulse"></div>
-                </div>
-              </motion.div>
-
-              {/* Mobile Card */}
-              <div className="ml-6 flex-1">
-                <div className="bg-white dark:bg-gray-800 p-5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-blue-600">
-                  <h3 className="text-lg font-bold text-gray-800 dark:text-white mb-1">
-                    {exp.title}
-                  </h3>
-                  <p className="text-blue-600 dark:text-blue-400 font-medium mb-2 text-sm">
-                    {exp.company}
-                  </p>
-                  <p className="text-gray-500 dark:text-gray-400 text-xs mb-3">
-                    {exp.period}
-                  </p>
-                  <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-sm">
+                <span className="min-w-0">
+                  <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <span className="font-Technical text-lg font-semibold tracking-tight text-fg transition-colors md:text-xl">
+                      {exp.title}
+                    </span>
+                    <span className="text-sm text-subtle">{exp.company}</span>
+                  </span>
+                  <span className="mt-2 block max-w-2xl text-sm leading-relaxed text-muted">
                     {exp.description}
-                  </p>
-                </div>
-              </div>
-            </motion.div>
+                  </span>
+                </span>
+
+                <span className="flex h-9 w-9 items-center justify-center self-start rounded-full border border-line text-subtle transition-all group-hover:border-fg group-hover:bg-fg group-hover:text-bg">
+                  <FiArrowUpRight />
+                </span>
+              </button>
+            </motion.li>
           ))}
-        </div>
+        </ol>
       </div>
+
+      <PortfolioDetailModal
+        item={selectedExperience}
+        onClose={() => setSelectedExperience(null)}
+      />
     </section>
   );
 };

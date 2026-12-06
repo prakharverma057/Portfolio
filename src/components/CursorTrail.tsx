@@ -1,30 +1,43 @@
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useEffect, useState } from "react";
 
+/**
+ * Soft ring that trails the cursor. Uses motion values (no React re-render
+ * per mouse move) and is disabled on touch devices / reduced-motion.
+ */
 const CursorTrail = () => {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const x = useMotionValue(-100);
+  const y = useMotionValue(-100);
+  const sx = useSpring(x, { stiffness: 500, damping: 40, mass: 0.4 });
+  const sy = useSpring(y, { stiffness: 500, damping: 40, mass: 0.4 });
+  const [enabled, setEnabled] = useState(false);
+  const [hovering, setHovering] = useState(false);
 
   useEffect(() => {
-    const handleMouseMove = (e: { clientX: number; clientY: number }) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
+    const fine = window.matchMedia("(pointer: fine)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!fine || reduced) return;
+    setEnabled(true);
 
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
+    const onMove = (e: MouseEvent) => {
+      x.set(e.clientX);
+      y.set(e.clientY);
+      const target = e.target as HTMLElement | null;
+      setHovering(!!target?.closest("a, button, [role='button'], input, textarea"));
+    };
+    window.addEventListener("mousemove", onMove, { passive: true });
+    return () => window.removeEventListener("mousemove", onMove);
+  }, [x, y]);
+
+  if (!enabled) return null;
 
   return (
     <motion.div
-      className="fixed top-0 left-0 w-4 h-4 bg-blue-500 rounded-full pointer-events-none z-50 mix-blend-difference"
-      animate={{
-        x: mousePosition.x - 8,
-        y: mousePosition.y - 8,
-      }}
-      transition={{
-        type: "tween",
-        stiffness: 100,
-        damping: 20,
-      }}
+      aria-hidden
+      style={{ x: sx, y: sy, translateX: "-50%", translateY: "-50%" }}
+      animate={{ width: hovering ? 44 : 20, height: hovering ? 44 : 20 }}
+      transition={{ type: "spring", stiffness: 300, damping: 25 }}
+      className="pointer-events-none fixed left-0 top-0 z-[60] rounded-full border border-accent/60 bg-accent-soft"
     />
   );
 };

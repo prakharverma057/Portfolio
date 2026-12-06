@@ -7,13 +7,21 @@ type ThemeContextType = {
 };
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
-  const [theme, setTheme] = useState("light");
+const getInitialTheme = () => {
+  if (typeof window === "undefined") return "light";
+  try {
+    const saved = localStorage.getItem("theme");
+    if (saved === "dark" || saved === "light") return saved;
+  } catch {
+    // storage unavailable — fall through to system preference
+  }
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+};
 
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("theme") || "light";
-    setTheme(savedTheme);
-  }, []);
+export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
+  const [theme, setTheme] = useState<string>(getInitialTheme);
 
   // This effect updates the <html> class
   useEffect(() => {
@@ -27,7 +35,11 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const toggleTheme = () => {
     setTheme((prev) => {
       const newTheme = prev === "dark" ? "light" : "dark";
-      localStorage.setItem("theme", newTheme);
+      try {
+        localStorage.setItem("theme", newTheme);
+      } catch {
+        // ignore — theme still applies for this visit
+      }
       return newTheme;
     });
   };

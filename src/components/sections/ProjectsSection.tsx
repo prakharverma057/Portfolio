@@ -1,97 +1,142 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { GitHub, ExternalLink } from "react-feather";
+import { motion } from "framer-motion";
+import { useState } from "react";
+import { FiGithub, FiArrowUpRight } from "react-icons/fi";
 import { projects } from "../../const/projects";
+import SectionHeader from "../ui/SectionHeader";
+import PortfolioDetailModal, {
+  type PortfolioDetailItem,
+} from "../portfolio/PortfolioDetailModal";
+
+const linkBtn =
+  "inline-flex h-9 items-center gap-1.5 rounded-full border border-line-strong px-3.5 text-[13px] font-medium text-fg transition-colors hover:bg-surface-2";
 
 const ProjectsSection = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: false });
+  const [selectedProject, setSelectedProject] =
+    useState<PortfolioDetailItem | null>(null);
 
   return (
-    <section
-      id="projects"
-      ref={ref}
-      className="py-20 bg-white dark:bg-gray-800"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          viewport={{ once: false, amount: 0.3 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-800 dark:text-white mb-4">
-            Featured Projects
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto"></div>
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 gap-8">
-          {projects.map((project, index) => (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 50 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: index * 0.1 }}
-              whileHover={{ y: -10 }}
-              className="bg-gray-50 dark:bg-gray-700 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300"
+    <section id="projects" className="section-y">
+      <div className="page-container">
+        <SectionHeader
+          index="04"
+          eyebrow="Prototypes"
+          title="Side projects,"
+          accent="where I test ideas hands-on."
+          action={
+            <a
+              href="https://github.com/prakharverma057"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkBtn}
             >
-              <div className="h-48 bg-gradient-to-br from-blue-100 to-purple-100 dark:from-gray-600 dark:to-gray-500 flex items-center justify-center text-6xl">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="h-48 w-full object-cover object-top"
-                />
-              </div>
+              <FiGithub /> All on GitHub
+            </a>
+          }
+        />
 
-              <div className="p-6">
-                <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-2">
-                  {project.title}
-                </h3>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {projects.map((project, index) => {
+            const featured = index === 0;
+            const open = () =>
+              setSelectedProject({ ...project, eyebrow: "Project" });
 
-                <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  {project.description}
-                </p>
+            return (
+              <motion.article
+                key={project.slug}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.6, delay: index * 0.06 }}
+                className={`card card-interactive group overflow-hidden ${
+                  featured ? "md:col-span-2 lg:grid lg:grid-cols-[1.35fr_1fr]" : "flex flex-col"
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={open}
+                  aria-label={`Open details for ${project.title}`}
+                  className={`relative block w-full overflow-hidden bg-surface-2 ${
+                    featured
+                      ? "aspect-[16/10] border-b border-line lg:aspect-auto lg:h-full lg:border-b-0 lg:border-r"
+                      : "aspect-[16/10] border-b border-line"
+                  }`}
+                >
+                  <img
+                    src={project.image}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
+                  />
+                </button>
 
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tech.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-sm rounded-full"
-                    >
-                      {tech}
+                <div
+                  className={`flex flex-1 flex-col p-6 ${
+                    featured ? "md:p-8 lg:justify-center lg:p-10" : ""
+                  }`}
+                >
+                  {featured && (
+                    <span className="mb-4 w-fit rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">
+                      Featured
                     </span>
-                  ))}
-                </div>
-
-                <div className="flex gap-4">
-                  { project.github && <motion.a
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    href={project.github}
-                    target="_blank" 
-                    className="flex items-center gap-2 px-4 py-2 bg-gray-800 dark:bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors"
+                  )}
+                  <h3
+                    className={`font-Technical font-semibold tracking-tight text-fg ${
+                      featured ? "text-2xl" : "text-lg"
+                    }`}
                   >
-                    <GitHub size={16} />
-                    Source Code
-                  </motion.a>}
+                    <button type="button" onClick={open} className="text-left">
+                      {project.title}
+                    </button>
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    {project.description}
+                  </p>
 
-                  {project.demo && <motion.a
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    href={project.demo} target="_blank" 
-                    className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-                  >
-                    <ExternalLink size={16} />
-                    Go Live
-                  </motion.a>}
+                  <p className="mt-4 text-[13px] text-subtle">
+                    {project.tech.join(" · ")}
+                  </p>
+
+                  <div className="mt-6 flex flex-wrap items-center gap-2 pt-1 md:mt-auto md:pt-6">
+                    <button
+                      type="button"
+                      onClick={open}
+                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-fg px-3.5 text-[13px] font-medium text-bg transition-opacity hover:opacity-85"
+                    >
+                      Case notes <FiArrowUpRight />
+                    </button>
+                    {project.demo && (
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={linkBtn}
+                      >
+                        Live site <FiArrowUpRight />
+                      </a>
+                    )}
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${project.title} source on GitHub`}
+                        className={`${linkBtn} w-9 justify-center px-0`}
+                      >
+                        <FiGithub />
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.article>
+            );
+          })}
         </div>
       </div>
+
+      <PortfolioDetailModal
+        item={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   );
 };
